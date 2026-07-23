@@ -1,18 +1,30 @@
 package com.monika.JWTAuthentication.controller;
 
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RestController;
+import com.monika.JWTAuthentication.dto.AuthResponse;
+import com.monika.JWTAuthentication.dto.LoginRequest;
+import com.monika.JWTAuthentication.dto.RegisterRequest;
+import com.monika.JWTAuthentication.service.AuthService;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 
-@RestController("/auth")
+@RestController
+@RequestMapping("/auth")
 public class AuthController {
 
-    @GetMapping("/register")
-    public String register(){
-        return "Registration Successful";
+    private final AuthService authService;
+
+    public AuthController(AuthService authService) {
+        this.authService = authService;
     }
 
-    @GetMapping("/login")
-    public String login(){
-        return "login Successful";
+    @PostMapping("/register")
+    public ResponseEntity<?> register(@RequestBody RegisterRequest request){
+        return ResponseEntity.ok(authService.register(request));
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<AuthResponse> login(@RequestBody LoginRequest request){
+
+        return ResponseEntity.ok(authService.login(request));
     }
 }

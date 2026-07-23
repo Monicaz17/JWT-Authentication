@@ -3,11 +3,14 @@ spring:
     name: JWTAuthentication
 
   datasource:
-    url: jdbc:postgresql://localhost:5432/jwt_db
-    username: postgres
-    password: papa
+    url: URL
+    username: YOUR_USERNAME
+    password: YOUR_PASSWORD
 
   jpa:
     hibernate:
       ddl-auto: update
     show-sql: true
+
+jwt:
+  secret : YOUR_SECRET_KEY
